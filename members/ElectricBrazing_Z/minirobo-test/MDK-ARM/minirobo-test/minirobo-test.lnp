@@ -1,0 +1,22 @@
+--cpu Cortex-M3
+"minirobo-test\startup_stm32f103xb.o"
+"minirobo-test\main.o"
+"minirobo-test\stm32f1xx_it.o"
+"minirobo-test\stm32f1xx_hal_msp.o"
+"minirobo-test\stm32f1xx_hal_gpio_ex.o"
+"minirobo-test\stm32f1xx_hal_uart.o"
+"minirobo-test\stm32f1xx_hal.o"
+"minirobo-test\stm32f1xx_hal_rcc.o"
+"minirobo-test\stm32f1xx_hal_rcc_ex.o"
+"minirobo-test\stm32f1xx_hal_gpio.o"
+"minirobo-test\stm32f1xx_hal_dma.o"
+"minirobo-test\stm32f1xx_hal_cortex.o"
+"minirobo-test\stm32f1xx_hal_pwr.o"
+"minirobo-test\stm32f1xx_hal_flash.o"
+"minirobo-test\stm32f1xx_hal_flash_ex.o"
+"minirobo-test\stm32f1xx_hal_exti.o"
+"minirobo-test\system_stm32f1xx.o"
+--library_type=microlib --strict --scatter "minirobo-test\minirobo-test.sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list "minirobo-test.map" -o minirobo-test\minirobo-test.axf
