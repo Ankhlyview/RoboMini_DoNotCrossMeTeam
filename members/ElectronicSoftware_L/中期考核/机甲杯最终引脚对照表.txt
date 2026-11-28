@@ -1,0 +1,38 @@
+﻿STM32F103C8T6 最小核心板引脚对照表
+格式：模块引脚 → 核心板丝印 ｜ 引脚功能
+
+一、TB6612 驱动板
+板1 PWMA → PA6 ｜ TIM3_CH1，左前轮 PWM 输出
+板1 AIN1 → PB12，AIN2 → PB13 ｜ GPIO 推挽输出，左前轮方向
+板1 PWMB → PA7 ｜ TIM3_CH2，右前轮 PWM 输出
+板1 BIN1 → PB14，BIN2 → PB15 ｜ GPIO 推挽输出，右前轮方向
+板2 PWMA → PB0 ｜ TIM3_CH3，左后轮 PWM 输出
+板2 AIN1 → PB3，AIN2 → PB4 ｜ GPIO 推挽输出，左后轮方向
+板2 PWMB → PB1 ｜ TIM3_CH4，右后轮 PWM 输出
+板2 BIN1 → PB5，BIN2 → PA15 ｜ GPIO 推挽输出，右后轮方向
+两块板 STBY → 共接 PB10 ｜ GPIO 推挽输出，高电平使能
+PB3、PB4、PA15 用作方向输出时关闭 JTAG，保留 SWD。
+
+二、MG513 编码器
+左前轮 A → PA0 ｜ TIM2_CH1，编码器输入
+左前轮 B → PA1 ｜ TIM2_CH2，编码器输入
+右前轮 A → PB6 ｜ TIM4_CH1，编码器输入
+右前轮 B → PB7 ｜ TIM4_CH2，编码器输入
+左后轮 A → PA4 ｜ EXTI4，双边沿中断输入
+左后轮 B → PA5 ｜ GPIO 输入，读取 B 相判向
+右后轮 A → PB8 ｜ EXTI8，双边沿中断输入
+右后轮 B → PB9 ｜ GPIO 输入，读取 B 相判向
+
+三、舵机、蓝牙与调试接口
+舵机1 信号线 → PA8 ｜ TIM1_CH1，舵机 PWM 输出
+舵机2 信号线（预留）→ PA11 ｜ TIM1_CH4，舵机 PWM 输出
+HC-04 RXD → PA2 ｜ USART2_TX，主控发送
+HC-04 TXD → PA3 ｜ USART2_RX，主控接收
+USB 转串口模块 RXD → PA9 ｜ USART1_TX，主控发送
+USB 转串口模块 TXD → PA10 ｜ USART1_RX，主控接收
+ST-Link SWDIO → PA13 ｜ SWD 调试数据
+ST-Link SWCLK → PA14 ｜ SWD 调试时钟
+
+四、电源连接
+两块 TB6612 的 VCC 接 3.3 V，VM 接电机动力电源。
+舵机按额定电压供电，各模块 GND 与核心板 GND 共地。
