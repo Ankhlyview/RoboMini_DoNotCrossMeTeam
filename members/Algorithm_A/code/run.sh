@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 # Start the vision auto-aim node against an already running robomini_sim.
 #
-#   ./run.sh                         # blue, fire enabled
-#   ./run.sh side:=red               # red side
-#   ./run.sh fire:=false             # detect + aim, do not shoot
-#   ./run.sh show_window:=true       # local OpenCV window
-#   ./run.sh save_dir:=$PWD/Pic/vision_debug
+#   ./run.sh                         # blue, least squares (mode=0)
+#   ./run.sh mode:=1                 # EKF (start sim in big/small first)
+#   ./run.sh side:=red
+#   ./run.sh fire:=false
+#   ./run.sh ekf_init_seconds:=1.0 ekf_settle_seconds:=1.5
+#   ./run.sh debug_compare:=true     # compare prediction with /rune/state
 #
 # Start the simulation in another terminal first:
 #   ros2 launch robomini_sim sim.launch.py

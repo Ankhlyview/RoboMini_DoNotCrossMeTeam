@@ -19,12 +19,13 @@ setup(
     zip_safe=True,
     maintainer="Algorithm_A",
     maintainer_email="algorithm-a@robomini.local",
-    description="Traditional-vision auto-aim for the ROBOMINI energy rune simulation.",
+    description="DoubleDecouple-style EKF / least-squares auto-aim for the ROBOMINI energy rune simulation.",
     license="MIT",
     tests_require=["pytest"],
     entry_points={
         "console_scripts": [
-            "aim_node = robomini_vision.aim_node:main",
+            "aim_node = robomini_vision.exchange_info:main",
+            "exchange_info = robomini_vision.exchange_info:main",
         ],
     },
 )

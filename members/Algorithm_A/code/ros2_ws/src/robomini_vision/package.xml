@@ -4,9 +4,8 @@
   <name>robomini_vision</name>
   <version>0.1.0</version>
   <description>
-    Traditional-vision auto-aim for the ROBOMINI energy rune in the robomini_sim
-    Gazebo simulation: HSV light-bar detection, pending/active classification,
-    ray-plane pose estimation, ballistic gimbal aiming and automatic firing.
+    DoubleDecouple-style energy-rune auto-aim for robomini_sim: traditional HSV
+    detection, EKF / least-squares motion prediction, ballistic gimbal aiming and firing.
   </description>
   <maintainer email="algorithm-a@robomini.local">Algorithm_A</maintainer>
   <license>MIT</license>
@@ -20,6 +19,7 @@
   <exec_depend>cv_bridge</exec_depend>
   <exec_depend>python3-opencv</exec_depend>
   <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-scipy</exec_depend>
 
   <test_depend>python3-pytest</test_depend>
 

@@ -1,31 +1,28 @@
-robomini_aim:
+robomini_vision:
   ros__parameters:
-    # ---- geometry / team ----
+    # ---- 队伍 / 执行器 ----
     side: blue
     ball_speed: 12.0
 
-    # ---- aiming / firing ----
+    # ---- 预测模式 ----
+    # 0 = 最小二乘（窗口内 (t, theta) 直线拟合）
+    # 1 = EKF（myEKF.EKFofBuff，先做 1 s 初始化）
+    mode: 0                    # 0 = 最小二乘；1 = EKF（大/小机关建议 EKF）
+    ekf_init_seconds: 1.0
+    window: 60                  # 采样窗口；60 Hz 时约 1 s
+    min_length: 20              # 最小二乘最少样本数
+    lead_time: 0.06             # 最小二乘提前量（s）
+    ekf_lead_time: 0.20         # EKF 提前量（s，约等于飞行时间）
+    ekf_settle_seconds: 1.5     # EKF 初始化后先收敛 1.5 s 再开火
+    ekf_r: 0.01                 # EKF 测角噪声方差
+
+    # ---- 瞄准 / 开火 ----
     fire: true
-    fire_tolerance: 0.022        # rad; 0.022 rad ~= 1.26 deg
-    min_quality: 0.45
-    min_fire_bars: 4             # only fire on a complete four-bar pending plate
-    process_rate: 20.0           # Hz, image processing rate (camera is 60 Hz)
-    lead_latency: 0.06           # s, extra lead for servo/image latency
-    search_timeout: 0.5          # s without pending before looking at hub centre
-    track_memory: 0.35           # s of dead reckoning through a detection gap
-    max_snap_error: 0.05         # m, reject non-rune / back-face intersections
+    fire_tolerance: 0.022       # rad，约 1.26 deg
+    acquisition: true           # 初始化/无目标时先看向机关中心
 
-    # ---- detector tuning ----
-    cluster_eps: 85.0            # px, single-link distance between bars of a plate
-    min_bar_area: 45
-    min_green: 25.0               # reject pure-colour field lines (G channel)
-
-    # ---- debug / recording ----
+    # ---- 调试 ----
     debug_image: true
     debug_rate: 10.0
-    show_window: false
-    save_dir: ""                 # e.g. /home/.../members/Algorithm_A/code/Pic/vision_debug
-    save_every: 2.0
-    save_hits: false             # save an extra snapshot on every valid hit
-    compare_ground_truth: false  # diagnostic only; never used for control
-    monitor_hits: true
+    debug_ekf: false
+    debug_compare: false
